@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Upload Notes</title>
+
+<style>
+
+body{
+    font-family: Arial, sans-serif;
+    background:#f4f6f9;
+    padding:40px;
+}
+
+.container{
+    max-width:500px;
+    margin:auto;
+    background:white;
+    padding:30px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+h2{
+    text-align:center;
+}
+
+input{
+    width:100%;
+    padding:10px;
+    margin:10px 0;
+}
+
+button{
+    width:100%;
+    padding:10px;
+    background:#3498db;
+    color:white;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#2980b9;
+}
+
+.back{
+    display:block;
+    text-align:center;
+    margin-top:15px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>📤 Upload Notes</h2>
+
+<form method="POST" enctype="multipart/form-data">
+
+<label>Subject</label>
+<input type="text" name="subject" required>
+
+<label>Select File</label>
+<input type="file" name="file" required>
+
+<button type="submit">Upload</button>
+
+</form>
+
+<div class="back">
+<a href="/">⬅ Back to Notes</a>
+</div>
+
+</div>
+
+</body>
+</html>

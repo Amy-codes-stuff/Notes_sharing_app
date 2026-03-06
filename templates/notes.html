@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Notes Sharing Platform</title>
+
+<style>
+
+body{
+    font-family: Arial, sans-serif;
+    background:#f4f6f9;
+    padding:40px;
+}
+
+.container{
+    max-width:800px;
+    margin:auto;
+    background:white;
+    padding:30px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+h2{
+    text-align:center;
+}
+
+.note{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:10px;
+    border-bottom:1px solid #eee;
+}
+
+.actions a{
+    margin-left:10px;
+    text-decoration:none;
+}
+
+.download{
+    background:#4CAF50;
+    color:white;
+    padding:6px 10px;
+    border-radius:5px;
+}
+
+.delete{
+    background:#e74c3c;
+    color:white;
+    padding:6px 10px;
+    border-radius:5px;
+}
+
+.upload-btn{
+    display:block;
+    margin-bottom:20px;
+    text-align:center;
+}
+
+.upload-btn a{
+    background:#3498db;
+    color:white;
+    padding:10px 15px;
+    border-radius:5px;
+    text-decoration:none;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>📚 Notes Sharing Platform</h2>
+
+<div class="upload-btn">
+<a href="/upload">Upload Notes</a>
+</div>
+
+{% for note in notes %}
+<div class="note">
+
+<div>
+<strong>{{note[1]}}</strong>
+</div>
+
+<div class="actions">
+
+<a class="download" href="/download/{{note[2]}}">
+⬇ Download
+</a>
+
+<a class="delete" href="/delete/{{note[0]}}" 
+onclick="return confirm('Delete this note?')">
+🗑 Delete
+</a>
+
+</div>
+
+</div>
+{% endfor %}
+
+</div>
+
+</body>
+</html>
